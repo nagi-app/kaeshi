@@ -1,12 +1,12 @@
 // カエシの Service Worker(圏外でもアプリを開くための仕組み)
 // 版の名前と保存するファイル一覧は、ビルド時に下の2行へ埋め込まれる。
 // 会話の内容は扱わない。保存するのはアプリ本体のファイルだけ。
-const VERSION = "kaeshi-1fljdzy";
+const VERSION = "kaeshi-ox8362";
 const PRECACHE = [
   "./",
   "./assets/generate-CA2DYtov.js",
   "./assets/generate-DJwRD4ch.css",
-  "./assets/main-sj4W9YzB.js",
+  "./assets/main-0tlSRwpN.js",
   "./assets/webllm-Do5m_b-Q.js",
   "./icons/apple-touch-icon-180.png",
   "./icons/favicon.svg",
