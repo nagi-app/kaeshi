@@ -1,12 +1,12 @@
 // カエシの Service Worker(圏外でもアプリを開くための仕組み)
 // 版の名前と保存するファイル一覧は、ビルド時に下の2行へ埋め込まれる。
 // 会話の内容は扱わない。保存するのはアプリ本体のファイルだけ。
-const VERSION = "kaeshi-5yv3f7";
+const VERSION = "kaeshi-1uqjjr9";
 const PRECACHE = [
   "./",
   "./assets/generate-CA2DYtov.js",
   "./assets/generate-DJwRD4ch.css",
-  "./assets/main-BC8yLFA9.js",
+  "./assets/main-DoUCVg7F.js",
   "./assets/webllm-Cy9yXdMc.js",
   "./icons/apple-touch-icon-180.png",
   "./icons/favicon.svg",
@@ -15,7 +15,7 @@ const PRECACHE = [
   "./manifest.webmanifest"
 ];
 /** アプリ本体が使う部品(これ以外の部品は、使っても保存しない。管理画面の部品など) */
-const APP_FILES = ["./assets/generate-CA2DYtov.js","./assets/generate-DJwRD4ch.css","./assets/lib-Ppwc0xND.js","./assets/main-BC8yLFA9.js","./assets/webllm-Cy9yXdMc.js"];
+const APP_FILES = ["./assets/generate-CA2DYtov.js","./assets/generate-DJwRD4ch.css","./assets/lib-Ppwc0xND.js","./assets/main-DoUCVg7F.js","./assets/webllm-Cy9yXdMc.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
