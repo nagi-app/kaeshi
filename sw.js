@@ -1,19 +1,21 @@
 // カエシの Service Worker(圏外でもアプリを開くための仕組み)
 // 版の名前と保存するファイル一覧は、ビルド時に下の2行へ埋め込まれる。
 // 会話の内容は扱わない。保存するのはアプリ本体のファイルだけ。
-const VERSION = "kaeshi-ox8362";
+const VERSION = "kaeshi-o9h4jk";
 const PRECACHE = [
   "./",
   "./assets/generate-CA2DYtov.js",
   "./assets/generate-DJwRD4ch.css",
-  "./assets/main-0tlSRwpN.js",
-  "./assets/webllm-Do5m_b-Q.js",
+  "./assets/main-BV0e2yF3.js",
+  "./assets/webllm-Cy9yXdMc.js",
   "./icons/apple-touch-icon-180.png",
   "./icons/favicon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./manifest.webmanifest"
 ];
+/** アプリ本体が使う部品(これ以外の部品は、使っても保存しない。管理画面の部品など) */
+const APP_FILES = ["./assets/generate-CA2DYtov.js","./assets/generate-DJwRD4ch.css","./assets/lib-Ppwc0xND.js","./assets/main-BV0e2yF3.js","./assets/webllm-Cy9yXdMc.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -50,13 +52,14 @@ self.addEventListener("fetch", (event) => {
   if (req.mode === "navigate" || url.pathname.includes("/config/")) return;
 
   // それ以外は、保存済みならそれを使い、なければ通信する。
-  // assets/ のファイル(小さいAIの部品など)は、一度取ったら保存して圏外でも使えるようにする
+  // アプリ本体の部品(小さいAIの部品など)は、一度取ったら保存して圏外でも使えるようにする
   event.respondWith(
     caches.match(req, { cacheName: VERSION, ignoreVary: true }).then(
       (hit) =>
         hit ??
         fetch(req).then((res) => {
-          if (res.ok && url.pathname.includes("/assets/")) {
+          const rel = `./${url.pathname.slice(scope.pathname.length)}`;
+          if (res.ok && APP_FILES.includes(rel)) {
             const copy = res.clone();
             void caches.open(VERSION).then((cache) => cache.put(req, copy));
           }
